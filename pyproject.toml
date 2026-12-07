@@ -42,6 +42,12 @@ dev = [
 thymus-api-immune-waf = "thymus_api_immune_waf.cli:main"
 thymus-api-immune-waf-mcp = "thymus_api_immune_waf.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/thymus-api-immune-waf"
+Repository = "https://github.com/skupriienko/thymus-api-immune-waf.git"
+Interactive_Lab = "https://skupriienko.github.io/thymus-api-immune-waf/"
+Issues = "https://github.com/skupriienko/thymus-api-immune-waf/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
