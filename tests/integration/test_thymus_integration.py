@@ -1,4 +1,4 @@
-"""Integration tests for thymus-api-immune-waf CLI and MCP server."""
+"""Integration tests for thymus-waf CLI and MCP server."""
 from __future__ import annotations
 
 import json
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from thymus_api_immune_waf.cli import main as cli_main
-from thymus_api_immune_waf.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
+from thymus_waf.cli import main as cli_main
+from thymus_waf.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 
 
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

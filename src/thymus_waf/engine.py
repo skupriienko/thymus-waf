@@ -1,4 +1,4 @@
-"""Public high-level API for thymus-api-immune-waf."""
+"""Public high-level API for thymus-waf."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

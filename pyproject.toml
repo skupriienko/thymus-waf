@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "thymus-api-immune-waf"
-version = "1.0.0"
-description = "Zero-dependency immunological negative-selection API/MCP WAF learning structural Self JSON profiles and rejecting Non-Self anomalies, plus bidirectional legacy-to-modern schema translator with Pure Safe Rust core, CLI, and MCP server."
+name = "thymus-waf"
+version = "1.0.1"
+description = "Block prompt-injected MCP tool calls and malformed JSON payloads that slip past static regex WAFs. Learns Self JSON topology via immunological negative selection and translates legacy schemas."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,20 +39,22 @@ dev = [
 ]
 
 [project.scripts]
-thymus-api-immune-waf = "thymus_api_immune_waf.cli:main"
-thymus-api-immune-waf-mcp = "thymus_api_immune_waf.mcp_server:main"
+thymus-waf = "thymus_waf.cli:main"
+thymus-waf-mcp = "thymus_waf.mcp_server:main"
+thymus-api-immune-waf = "thymus_waf.cli:main"
+thymus-api-immune-waf-mcp = "thymus_waf.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/thymus-api-immune-waf"
-Repository = "https://github.com/skupriienko/thymus-api-immune-waf.git"
-Interactive_Lab = "https://skupriienko.github.io/thymus-api-immune-waf/"
-Issues = "https://github.com/skupriienko/thymus-api-immune-waf/issues"
+Homepage = "https://github.com/skupriienko/thymus-waf"
+Repository = "https://github.com/skupriienko/thymus-waf.git"
+Interactive_Lab = "https://skupriienko.github.io/thymus-waf/"
+Issues = "https://github.com/skupriienko/thymus-waf/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-thymus_api_immune_waf = ["py.typed"]
+thymus_waf = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

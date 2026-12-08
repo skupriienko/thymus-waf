@@ -1,4 +1,4 @@
-"""Pure-Python fallback parity engine for thymus-api-immune-waf."""
+"""Pure-Python fallback parity engine for thymus-waf."""
 from __future__ import annotations
 
 import math

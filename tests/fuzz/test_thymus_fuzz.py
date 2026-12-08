@@ -1,11 +1,11 @@
-"""Fuzz tests for thymus-api-immune-waf."""
+"""Fuzz tests for thymus-waf."""
 from __future__ import annotations
 
 import io
 import json
 
-from thymus_api_immune_waf import train_and_screen_self_payloads, translate_veteran_schema
-from thymus_api_immune_waf.mcp_server import (
+from thymus_waf import train_and_screen_self_payloads, translate_veteran_schema
+from thymus_waf.mcp_server import (
     MAX_STDIN_LINE_BYTES,
     handle_rpc_request,
     run_stdio_server,

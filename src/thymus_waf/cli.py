@@ -1,4 +1,4 @@
-"""Command-line interface for thymus-api-immune-waf (9 subcommands)."""
+"""Command-line interface for thymus-waf (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="thymus-api-immune-waf",
+        prog="thymus-waf",
         description="Immunological negative-selection API/MCP WAF and bidirectional schema translator.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

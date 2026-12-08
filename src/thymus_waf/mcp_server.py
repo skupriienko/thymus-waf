@@ -1,4 +1,4 @@
-"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for thymus-api-immune-waf."""
+"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for thymus-waf."""
 from __future__ import annotations
 
 import json
@@ -16,8 +16,8 @@ from .engine import (
 from .license_guard import verify_license_token
 from .rust_core import benchmark_backends
 
-SERVER_NAME = "thymus-api-immune-waf-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "thymus-waf-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

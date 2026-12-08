@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for thymus-api-immune-waf."""
+"""Deterministic mutation tests for thymus-waf."""
 from __future__ import annotations
 
-from thymus_api_immune_waf import train_and_screen_self_payloads, translate_veteran_schema
+from thymus_waf import train_and_screen_self_payloads, translate_veteran_schema
 
 
 def test_mutation_unknown_key_triggers_non_self() -> None:

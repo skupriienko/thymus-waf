@@ -1,9 +1,9 @@
-"""Unit and Rust/Python parity tests for thymus-api-immune-waf."""
+"""Unit and Rust/Python parity tests for thymus-waf."""
 from __future__ import annotations
 
 import pytest
 
-from thymus_api_immune_waf import (
+from thymus_waf import (
     issue_offline_token,
     train_and_screen_self_payloads,
     translate_veteran_schema,

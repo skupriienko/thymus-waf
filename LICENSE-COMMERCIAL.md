@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`thymus-api-immune-waf`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`thymus-waf`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$139.00/mo` Team/Enterprise tier).
 
@@ -9,7 +9,7 @@ This repository operates under an **Open-Core Dual-Contour Model** combining an 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
 
 The following core components remain permanently free and open-source under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)):
-- Local CLI commands (`thymus-api-immune-waf screen`, `train-profile`, `translate`, `waf-audit`, `screen-mcp`, `diff-schema`, `verify-license`, `benchmark`)
+- Local CLI commands (`thymus-waf screen`, `train-profile`, `translate`, `waf-audit`, `screen-mcp`, `diff-schema`, `verify-license`, `benchmark`)
 - Pure Safe Rust core (`rust/src/lib.rs`, `thymus-immune-worker`) and Python fallback parity engines
 
 ---

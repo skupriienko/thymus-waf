@@ -1,10 +1,10 @@
-"""Hypothesis property tests for thymus-api-immune-waf."""
+"""Hypothesis property tests for thymus-waf."""
 from __future__ import annotations
 
 from hypothesis import given
 from hypothesis import strategies as st
 
-from thymus_api_immune_waf import train_and_screen_self_payloads, translate_veteran_schema
+from thymus_waf import train_and_screen_self_payloads, translate_veteran_schema
 
 
 @given(st.lists(st.text(min_size=1, max_size=20), min_size=1, max_size=5))

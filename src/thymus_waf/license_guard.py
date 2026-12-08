@@ -1,4 +1,4 @@
-"""Offline and online HMAC-SHA256 commercial license verification for thymus-api-immune-waf."""
+"""Offline and online HMAC-SHA256 commercial license verification for thymus-waf."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import hmac
 import os
 from typing import Any
 
-DEFAULT_HMAC_SECRET = "thymus-api-immune-waf-community-demo-secret"
+DEFAULT_HMAC_SECRET = "thymus-waf-community-demo-secret"
 
 
 def issue_offline_token(org: str, tier: str = "team", secret: str | None = None) -> str:

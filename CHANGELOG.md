@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.1] - 2026-12-08
+
+- Renamed package and distribution from `thymus-api-immune-waf` to `thymus-waf` (`src/thymus_waf`, with backward-compatible CLI aliases `thymus-api-immune-waf` and `thymus-api-immune-waf-mcp`).
+- Updated `pyproject.toml` description, scripts, URLs, and package data.
+- Verified Rust (`cargo test` / `cargo build --release`) and Python (`pytest`) parity, CLI subcommands, and added `examples/quickstart.py` and `docs/spec.md`.
+- Polished `README.md` with accurate API/CLI examples and required specialist sections.

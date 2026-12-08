@@ -1,24 +1,17 @@
-# thymus-api-immune-waf
+# thymus-waf
 
-[![CI](https://github.com/skupriienko/thymus-api-immune-waf/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/thymus-api-immune-waf/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
+[![CI](https://github.com/skupriienko/thymus-waf/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/thymus-waf/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
-Zero-dependency API & MCP payload immune screener, schema translator, and WAF audit engine with Pure Safe Rust core.
+Block prompt-injected MCP tool calls and malformed JSON payloads that slip past static regex WAFs. `thymus-waf` learns Self JSON topology via immunological negative selection, flags Non-Self anomalies, and translates legacy-to-modern schemas with a `#![forbid(unsafe_code)]` Rust core.
 
-## Why It Exists & Architecture
+## The Problem
 
-Modern APIs and MCP tool servers face prompt injection, schema drift, and malformed JSON payloads that slip past static regex WAFs. `thymus-api-immune-waf` profiles benign traffic, screens inbound API/MCP payloads against learned immune profiles, diffs schemas, and audits WAF coverage with a `#![forbid(unsafe_code)]` Rust core.
-
-### Module Layout
-
-- `waf_engine.py` — Profile training, payload screening, MCP payload inspection, schema translation, and schema diffing.
-- `rust_core/` — Pure Safe Rust stdio worker with exact pure-Python fallback parity.
-- `cli.py` & `mcp_server.py` — 9-subcommand CLI and stdio JSON-RPC 2.0 MCP server.
-- `license_guard.py` — Commercial license token verification.
+Static regex WAF rules break on nested JSON-RPC / MCP payloads and miss structural schema drift, extra privileged fields, or type-confusion attacks that do not match known SQLi/XSS signatures. `thymus-waf` profiles benign traffic to learn a structural Self baseline, rejects Non-Self anomalies deterministically, and bridges legacy/modern API schemas without runtime dependencies.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/thymus-api-immune-waf.git"
+pip install "git+https://github.com/skupriienko/thymus-waf.git"
 ```
 
 Optional Pure Safe Rust worker build (falls back to exact-parity pure Python automatically if not built):
@@ -32,9 +25,9 @@ cargo build --manifest-path rust/Cargo.toml --release
 ### CLI
 
 ```bash
-thymus-api-immune-waf screen --input payload.json
-thymus-api-immune-waf screen-mcp --input mcp_req.json
-thymus-api-immune-waf benchmark
+thymus-waf screen payload.json
+thymus-waf screen-mcp mcp_req.json
+thymus-waf benchmark
 ```
 
 Available CLI subcommands: `screen`, `train-profile`, `translate`, `waf-audit`, `screen-mcp`, `diff-schema`, `verify-license`, `benchmark`, `mcp`.
@@ -42,19 +35,23 @@ Available CLI subcommands: `screen`, `train-profile`, `translate`, `waf-audit`, 
 ### Python API
 
 ```python
-from thymus_api_immune_waf.waf_engine import screen_mcp_payload
+from thymus_waf import screen_mcp_payloads, train_and_screen_self_payloads
 
-result = screen_mcp_payload({"method": "tools/call", "params": {"name": "read_file"}})
+result = screen_mcp_payloads([
+    {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "read_file"}}
+])
 print(result)
 ```
+
+See [examples/quickstart.py](examples/quickstart.py) for a full runnable walkthrough.
 
 ### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "thymus-api-immune-waf": {
-      "command": "thymus-api-immune-waf-mcp",
+    "thymus-waf": {
+      "command": "thymus-waf-mcp",
       "args": []
     }
   }
@@ -63,16 +60,34 @@ print(result)
 
 Exposed MCP tools: `thymus_train_and_screen`, `thymus_translate_schema`, `thymus_waf_audit`, `thymus_screen_mcp_payload`, `thymus_train_profile`, `thymus_diff_schema`, `thymus_verify_license`, `thymus_benchmark`.
 
-All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+## Technical Architecture & Specialist Reference
+
+- **`thymus_waf/engine.py`**: High-level API for Self profile training (`train_profile`), candidate screening (`train_and_screen_self_payloads`), MCP payload screening (`screen_mcp_payloads`), bidirectional schema translation (`translate_veteran_schema`), `diff_schema`, and `waf_audit`.
+- **`thymus_waf/rust_core/`**: Rust-first dispatch (`__init__.py`) to `thymus-immune-worker --worker` over newline-delimited JSON stdio (`worker.py`), with deterministic pure-Python parity (`fallback.py`).
+- **`thymus_waf/cli.py` & `thymus_waf/mcp_server.py`**: 9-subcommand CLI and zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`, 4 MiB line guard).
+- **`thymus_waf/license_guard.py`**: Offline/online HMAC-SHA256 commercial license verification.
+- **`rust/`**: Zero-dependency `#![forbid(unsafe_code)]` Rust crate (`thymus_immune_core` / `thymus-immune-worker`).
+- See [docs/spec.md](docs/spec.md) for the full specification.
+
+## When NOT to Use
+
+- **Layer-4/Layer-7 DDoS or TLS termination**: `thymus-waf` inspects parsed JSON/MCP payload structures; place it behind your reverse proxy or API gateway, not as a network-level packet filter.
+- **Unstructured binary or multipart file uploads**: Inputs must be JSON objects or JSON-RPC payloads.
+- **Signature-based malware/antivirus scanning**: `thymus-waf` models structural Self vs. Non-Self JSON topology, not binary file signatures.
 
 ## Development & Verification
 
 ```bash
 pytest -q
 cargo test --manifest-path rust/Cargo.toml -q
+python examples/quickstart.py
 ```
 
 See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
 
 ## License
 
