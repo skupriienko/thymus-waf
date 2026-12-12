@@ -1,6 +1,6 @@
 [package]
 name = "thymus_immune_core"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust core for immunological negative-selection API/MCP WAF screening and bidirectional schema translation."
