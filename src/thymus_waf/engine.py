@@ -1,4 +1,5 @@
 """Public high-level API for thymus-waf."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -10,9 +11,19 @@ from .rust_core import (
 )
 
 BASELINE_MCP_SELF_SAMPLES: list[dict[str, Any]] = [
-    {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2026-07-28"}},
+    {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {"protocolVersion": "2026-07-28"},
+    },
     {"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}},
-    {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "ping", "arguments": {}}},
+    {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {"name": "ping", "arguments": {}},
+    },
 ]
 
 
@@ -80,7 +91,9 @@ def waf_audit(bundle: Mapping[str, Any], *, backend: str = "auto") -> dict[str, 
     }
 
 
-def diff_schema(self_samples: Sequence[Any], candidates: Sequence[Any], *, backend: str = "auto") -> dict[str, Any]:
+def diff_schema(
+    self_samples: Sequence[Any], candidates: Sequence[Any], *, backend: str = "auto"
+) -> dict[str, Any]:
     """Extract unknown topology keys from candidate payloads relative to Self samples."""
     res = train_and_screen_self_payloads(self_samples, candidates, backend=backend)
     unknown_paths: list[str] = []

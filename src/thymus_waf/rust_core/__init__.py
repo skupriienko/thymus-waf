@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time

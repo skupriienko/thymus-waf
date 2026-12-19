@@ -1,4 +1,5 @@
 """thymus-waf: Zero-dependency immunological API/MCP WAF & schema translator."""
+
 from __future__ import annotations
 
 from .engine import (

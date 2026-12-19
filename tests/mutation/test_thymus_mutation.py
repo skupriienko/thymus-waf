@@ -1,4 +1,5 @@
 """Deterministic mutation tests for thymus-waf."""
+
 from __future__ import annotations
 
 from thymus_waf import train_and_screen_self_payloads, translate_veteran_schema
@@ -7,7 +8,9 @@ from thymus_waf import train_and_screen_self_payloads, translate_veteran_schema
 def test_mutation_unknown_key_triggers_non_self() -> None:
     samples = [{"user": "alice", "count": 1}]
     clean = train_and_screen_self_payloads(samples, [{"user": "bob", "count": 2}])
-    mutated = train_and_screen_self_payloads(samples, [{"user": "bob", "count": 2, "inject": "1=1"}])
+    mutated = train_and_screen_self_payloads(
+        samples, [{"user": "bob", "count": 2, "inject": "1=1"}]
+    )
     assert clean["non_self_count"] == 0
     assert mutated["non_self_count"] == 1
 

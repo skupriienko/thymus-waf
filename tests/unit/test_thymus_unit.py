@@ -1,4 +1,5 @@
 """Unit and Rust/Python parity tests for thymus-waf."""
+
 from __future__ import annotations
 
 import pytest
@@ -31,9 +32,7 @@ def test_rust_python_parity_all_engines() -> None:
     ]
     assert _strip_backend(
         train_and_screen_self_payloads(self_samples, candidates, backend="rust")
-    ) == _strip_backend(
-        train_and_screen_self_payloads(self_samples, candidates, backend="python")
-    )
+    ) == _strip_backend(train_and_screen_self_payloads(self_samples, candidates, backend="python"))
 
     payload = {"usr_id": "u1", "legacy_flag": True}
     rules = {
@@ -47,9 +46,13 @@ def test_rust_python_parity_all_engines() -> None:
         translate_veteran_schema(payload, rules, direction="legacy_to_modern", backend="python")
     )
     assert _strip_backend(
-        translate_veteran_schema({"user_id": "u1"}, rules, direction="modern_to_legacy", backend="rust")
+        translate_veteran_schema(
+            {"user_id": "u1"}, rules, direction="modern_to_legacy", backend="rust"
+        )
     ) == _strip_backend(
-        translate_veteran_schema({"user_id": "u1"}, rules, direction="modern_to_legacy", backend="python")
+        translate_veteran_schema(
+            {"user_id": "u1"}, rules, direction="modern_to_legacy", backend="python"
+        )
     )
 
 

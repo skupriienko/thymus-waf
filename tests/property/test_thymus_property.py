@@ -1,4 +1,5 @@
 """Hypothesis property tests for thymus-waf."""
+
 from __future__ import annotations
 
 from hypothesis import given
@@ -20,7 +21,9 @@ def test_screening_counts_sum(names: list[str]) -> None:
 @given(st.text(min_size=1, max_size=20))
 def test_schema_roundtrip_rename(val: str) -> None:
     rules = {"renames": {"old_k": "new_k"}}
-    fwd = translate_veteran_schema({"old_k": val}, rules, direction="legacy_to_modern", backend="python")
+    fwd = translate_veteran_schema(
+        {"old_k": val}, rules, direction="legacy_to_modern", backend="python"
+    )
     bwd = translate_veteran_schema(
         fwd["translated_payload"], rules, direction="modern_to_legacy", backend="python"
     )

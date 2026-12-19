@@ -1,4 +1,5 @@
 """Command-line interface for thymus-waf (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -54,7 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     p_waf.add_argument("input_json", type=Path)
     p_waf.add_argument("--json", action="store_true")
 
-    p_mcp_s = sub.add_parser("screen-mcp", help="Screen JSON-RPC/MCP payloads against baseline Self profile")
+    p_mcp_s = sub.add_parser(
+        "screen-mcp", help="Screen JSON-RPC/MCP payloads against baseline Self profile"
+    )
     p_mcp_s.add_argument("input_json", type=Path)
     p_mcp_s.add_argument("--json", action="store_true")
 
@@ -62,7 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("input_json", type=Path)
     p_diff.add_argument("--json", action="store_true")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or Commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or Commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
     p_lic.add_argument("--json", action="store_true")
 

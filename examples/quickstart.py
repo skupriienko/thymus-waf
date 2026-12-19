@@ -1,4 +1,5 @@
 """Runnable quickstart example for thymus-waf."""
+
 from __future__ import annotations
 
 import json
@@ -24,7 +25,12 @@ def main() -> None:
     mcp_res = screen_mcp_payloads(
         [
             {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "read_file"}},
-            {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "../../etc/passwd"}},
+            {
+                "jsonrpc": "2.0",
+                "id": 2,
+                "method": "tools/call",
+                "params": {"name": "../../etc/passwd"},
+            },
         ]
     )
     translated = translate_veteran_schema(

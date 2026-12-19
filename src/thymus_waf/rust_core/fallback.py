@@ -1,4 +1,5 @@
 """Pure-Python fallback parity engine for thymus-waf."""
+
 from __future__ import annotations
 
 import math
@@ -96,30 +97,38 @@ def train_and_screen_self_payloads(
                 if path in profiles:
                     types, max_len, max_ent = profiles[path]
                     if tname not in types:
-                        violations.append({
-                            "code": "TYPE_MASK_MISMATCH",
-                            "path": path,
-                            "observed": tname,
-                        })
+                        violations.append(
+                            {
+                                "code": "TYPE_MASK_MISMATCH",
+                                "path": path,
+                                "observed": tname,
+                            }
+                        )
                     max_allowed_len = max(16.0, max_len * l_ratio)
                     if length > max_allowed_len:
-                        violations.append({
-                            "code": "LENGTH_QUANTILE_BREACH",
-                            "path": path,
-                            "observed": length,
-                        })
+                        violations.append(
+                            {
+                                "code": "LENGTH_QUANTILE_BREACH",
+                                "path": path,
+                                "observed": length,
+                            }
+                        )
                     if ent > max_ent + e_margin:
-                        violations.append({
-                            "code": "ENTROPY_BOUND_BREACH",
-                            "path": path,
-                            "observed": round(ent, 2),
-                        })
+                        violations.append(
+                            {
+                                "code": "ENTROPY_BOUND_BREACH",
+                                "path": path,
+                                "observed": round(ent, 2),
+                            }
+                        )
                 else:
-                    violations.append({
-                        "code": "UNKNOWN_TOPOLOGY_KEY",
-                        "path": path,
-                        "observed": tname,
-                    })
+                    violations.append(
+                        {
+                            "code": "UNKNOWN_TOPOLOGY_KEY",
+                            "path": path,
+                            "observed": tname,
+                        }
+                    )
 
         is_self = len(violations) == 0
         if is_self:
@@ -127,12 +136,14 @@ def train_and_screen_self_payloads(
         else:
             non_self_count += 1
         anomaly_score = round(min(100.0, max(0.0, len(violations) * 35.0)), 2)
-        results.append({
-            "index": idx,
-            "verdict": "self" if is_self else "non_self",
-            "anomaly_score_0_100": anomaly_score,
-            "violations": violations,
-        })
+        results.append(
+            {
+                "index": idx,
+                "verdict": "self" if is_self else "non_self",
+                "anomaly_score_0_100": anomaly_score,
+                "violations": violations,
+            }
+        )
 
     return {
         "trained_sample_count": len(self_samples),

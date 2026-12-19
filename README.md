@@ -37,9 +37,9 @@ Available CLI subcommands: `screen`, `train-profile`, `translate`, `waf-audit`, 
 ```python
 from thymus_waf import screen_mcp_payloads, train_and_screen_self_payloads
 
-result = screen_mcp_payloads([
-    {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "read_file"}}
-])
+result = screen_mcp_payloads(
+    [{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "read_file"}}]
+)
 print(result)
 ```
 

@@ -1,4 +1,5 @@
 """Fuzz tests for thymus-waf."""
+
 from __future__ import annotations
 
 import io
@@ -33,12 +34,14 @@ def test_fuzz_mcp_unknown_method_and_tool() -> None:
     assert resp_m is not None
     assert resp_m["error"]["code"] == -32601
 
-    resp_t = handle_rpc_request({
-        "jsonrpc": "2.0",
-        "id": 2,
-        "method": "tools/call",
-        "params": {"name": "unknown_tool", "arguments": {}},
-    })
+    resp_t = handle_rpc_request(
+        {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {"name": "unknown_tool", "arguments": {}},
+        }
+    )
     assert resp_t is not None
     assert resp_t["result"]["isError"] is True
     assert "error" in json.loads(resp_t["result"]["content"][0]["text"])

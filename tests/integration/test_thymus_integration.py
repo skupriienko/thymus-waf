@@ -1,4 +1,5 @@
 """Integration tests for thymus-waf CLI and MCP server."""
+
 from __future__ import annotations
 
 import json
@@ -13,10 +14,12 @@ from thymus_waf.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     scr_file = tmp_path / "screen.json"
     scr_file.write_text(
-        json.dumps({
-            "self_samples": [{"user": "alice", "count": 5}],
-            "candidates": [{"user": "bob", "count": 7}, {"user": "eve", "evil": 1}],
-        }),
+        json.dumps(
+            {
+                "self_samples": [{"user": "alice", "count": 5}],
+                "candidates": [{"user": "bob", "count": 7}, {"user": "eve", "evil": 1}],
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["screen", str(scr_file)]) == 0
@@ -30,10 +33,12 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     tr_file = tmp_path / "translate.json"
     tr_file.write_text(
-        json.dumps({
-            "payload": {"usr_id": "u1"},
-            "rules": {"renames": {"usr_id": "user_id"}, "defaults": {"v": "2"}},
-        }),
+        json.dumps(
+            {
+                "payload": {"usr_id": "u1"},
+                "rules": {"renames": {"usr_id": "user_id"}, "defaults": {"v": "2"}},
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["translate", str(tr_file)]) == 0
@@ -41,12 +46,14 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     waf_file = tmp_path / "waf.json"
     waf_file.write_text(
-        json.dumps({
-            "self_samples": [{"user": "alice"}],
-            "candidates": [{"user": "bob"}],
-            "payload": {"usr_id": "u1"},
-            "rules": {"renames": {"usr_id": "user_id"}},
-        }),
+        json.dumps(
+            {
+                "self_samples": [{"user": "alice"}],
+                "candidates": [{"user": "bob"}],
+                "payload": {"usr_id": "u1"},
+                "rules": {"renames": {"usr_id": "user_id"}},
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["waf-audit", str(waf_file)]) == 0
@@ -54,7 +61,9 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     mcp_file = tmp_path / "mcp.json"
     mcp_file.write_text(
-        json.dumps({"candidates": [{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}]}),
+        json.dumps(
+            {"candidates": [{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}]}
+        ),
         encoding="utf-8",
     )
     assert cli_main(["screen-mcp", str(mcp_file)]) == 0
@@ -78,18 +87,20 @@ def test_mcp_protocol_and_tools() -> None:
     assert len(listed["result"]["tools"]) == 8
     assert len(TOOLS) == 8
 
-    call_res = handle_rpc_request({
-        "jsonrpc": "2.0",
-        "id": 3,
-        "method": "tools/call",
-        "params": {
-            "name": "thymus_train_and_screen",
-            "arguments": {
-                "self_samples": [{"user": "alice"}],
-                "candidates": [{"user": "bob"}],
+    call_res = handle_rpc_request(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "thymus_train_and_screen",
+                "arguments": {
+                    "self_samples": [{"user": "alice"}],
+                    "candidates": [{"user": "bob"}],
+                },
             },
-        },
-    })
+        }
+    )
     assert call_res is not None
     assert call_res["result"]["isError"] is False
     payload = json.loads(call_res["result"]["content"][0]["text"])
