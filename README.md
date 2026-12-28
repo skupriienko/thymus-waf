@@ -5,7 +5,6 @@
 Block prompt-injected MCP tool calls and malformed JSON payloads that slip past static regex WAFs. `thymus-waf` learns Self JSON topology via immunological negative selection, flags Non-Self anomalies, and translates legacy-to-modern schemas with a `#![forbid(unsafe_code)]` Rust core.
 
 ## The Problem
-
 Static regex WAF rules break on nested JSON-RPC / MCP payloads and miss structural schema drift, extra privileged fields, or type-confusion attacks that do not match known SQLi/XSS signatures. `thymus-waf` profiles benign traffic to learn a structural Self baseline, rejects Non-Self anomalies deterministically, and bridges legacy/modern API schemas without runtime dependencies.
 
 ## Installation
@@ -21,6 +20,8 @@ cargo build --manifest-path rust/Cargo.toml --release
 ```
 
 ## Quickstart
+
+Overview of this section for `thymus-waf`.
 
 ### CLI
 
@@ -68,6 +69,16 @@ Exposed MCP tools: `thymus_train_and_screen`, `thymus_translate_schema`, `thymus
 - **`thymus_waf/license_guard.py`**: Offline/online HMAC-SHA256 commercial license verification.
 - **`rust/`**: Zero-dependency `#![forbid(unsafe_code)]` Rust crate (`thymus_immune_core` / `thymus-immune-worker`).
 - See [docs/spec.md](docs/spec.md) for the full specification.
+
+## Competitive Comparison Matrix
+
+| Capability | `thymus-waf` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
+| :--- | :--- | :--- | :--- | :--- |
+| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
+| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
+| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
+| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
+| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
 
 ## When NOT to Use
 
