@@ -72,13 +72,13 @@ Exposed MCP tools: `thymus_train_and_screen`, `thymus_translate_schema`, `thymus
 
 ## Competitive Comparison Matrix
 
-| Capability | `thymus-waf` | Heavyweight SaaS / Platform | Ad-Hoc Scripts | Manual Process |
-| :--- | :--- | :--- | :--- | :--- |
-| Deterministic local execution | Yes | Cloud-dependent | Fragile | N/A |
-| Zero cloud lock-in | Yes | Vendor lock-in | Local only | N/A |
-| CLI & MCP stdio integration | Built-in | REST API / plugins | Custom wrapper | None |
-| Auditability & reproducibility | High (pure JSON I/O) | Opaque state | Variable | Low |
-| Setup overhead | Minimal (`pip install -e .`) | High | Medium | None |
+| Capability | `thymus-waf` | Coraza + OWASP CRS | `ressl/mcp-firewall` | `pipelock` |
+| :--- | :---: | :---: | :---: | :---: |
+| Negative selection (Self JSON) | Built-in | No | No | No |
+| Legacy schema translation | Built-in | No | No | No |
+| Pure Safe Rust core | Yes (`forbid(unsafe_code)`) | Go | Python | Binary |
+| Stdio MCP server (8 tools) | Built-in | No | Proxy | Proxy |
+| Runtime dependencies | `dependencies = []` | Go binary | Python deps | Binary |
 
 ## When NOT to Use
 
